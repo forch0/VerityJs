@@ -22,6 +22,21 @@ the rest.
 VerityJS puts that work behind one typed interface with honest failure
 semantics, explainable rules, and explicit privacy boundaries.
 
+## Who it helps
+
+- **Support and diagnostics workflows** — a structured environment report
+  ends the "which browser, did you try another" phone tag; the data users
+  can't answer for themselves is exactly the data support needs.
+- **Frontend engineers gating features on capabilities** — passkeys,
+  WebCrypto, service workers, embedded webviews; the
+  `unsupported`/`denied`/`unavailable` distinction is what hand-rolled
+  checks get wrong.
+- **Platform teams** — one typed, tested contract instead of scattered
+  ad-hoc checks across a codebase.
+- **Security reviewers and QA (supplementary)** — useful environment
+  context on session reviews and bug reports, but deliberately one data
+  point among many, not a verdict.
+
 ## What it does
 
 - **Six signal collectors** (browser, display, capabilities, locale, runtime,
@@ -29,7 +44,7 @@ semantics, explainable rules, and explicit privacy boundaries.
   `denied`, `timeout`, or `error` — a missing API is never confused with a
   `false` answer.
 - **An explainable assessment layer**: named rules produce findings that carry
-  their own evidence and a `limitations` field stating what they do *not*
+  their own evidence and a `limitations` field stating what they do _not_
   prove.
 - **Opt-in transport**: reports go to an endpoint the integrator chooses, with
   per-attempt timeouts, capped retries, and a payload size limit.

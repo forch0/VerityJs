@@ -58,6 +58,24 @@ If your app never asks "does this browser support X" or "why doesn't it
 work for this user", you do not need this — that is a legitimate answer,
 and most apps genuinely do not.
 
+## Who gets the most out of it
+
+- **Support and diagnostics flows.** A "send diagnostics" button backed by
+  a structured report ends the "which browser are you on, did you try
+  another one" phone tag — the data you need is the data users least able
+  to answer for themselves.
+- **Frontend engineers gating features on capabilities.** Passkeys,
+  WebCrypto, service workers, embedded webviews — anything that silently
+  fails in some environments. The `unsupported` vs `denied` vs
+  `unavailable` distinction is exactly the part hand-rolled checks get
+  wrong.
+- **Platform teams at larger companies.** One typed, tested contract
+  instead of fifteen ad-hoc checks copied across the codebase — worth it
+  once the duplication actually hurts.
+- **Security reviewers and QA — supplementary.** Environment context on
+  session reviews and bug reports is useful, but it is one data point
+  among many. Nobody's security posture or test coverage hinges on it.
+
 ## A scenario, start to finish
 
 You are rolling out passkey sign-in. Passkeys (WebAuthn) only work in
