@@ -1,0 +1,12 @@
+{
+  "entryPoints": [
+    "packages/browser/src/index.ts",
+    "packages/signals/src/index.ts",
+    "packages/assessment/src/index.ts",
+    "packages/transport/src/index.ts"
+  ],
+  "entryPointStrategy": "resolve",
+  "out": "docs/api",
+  "excludePrivate": true,
+  "excludeInternal": true
+}

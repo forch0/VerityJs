@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>VerityJS browser fixture</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "@verityjs/browser": "/packages/browser/dist/index.js",
+          "@verityjs/signals": "/packages/signals/dist/index.js",
+          "@verityjs/assessment": "/packages/assessment/dist/index.js",
+          "@verityjs/transport": "/packages/transport/dist/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import { Verity } from "@verityjs/browser";
+
+      window.verity = new Verity();
+      window.runCollect = async (config) => {
+        const instance = config ? new Verity(config) : window.verity;
+        window.__report = await instance.collect();
+        return window.__report;
+      };
+      window.__ready = true;
+    </script>
+  </body>
+</html>

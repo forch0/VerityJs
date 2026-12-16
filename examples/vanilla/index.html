@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VerityJS demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-monospace, monospace;
+      }
+      body {
+        max-width: 60rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      .notice {
+        border: 1px solid #8884;
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+      }
+      th,
+      td {
+        border: 1px solid #8884;
+        padding: 0.35rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      code {
+        font-size: 0.85em;
+      }
+      pre {
+        background: #8881;
+        padding: 1rem;
+        overflow: auto;
+        font-size: 0.8rem;
+      }
+      .hidden {
+        display: none;
+      }
+      .muted {
+        opacity: 0.7;
+      }
+      input {
+        font: inherit;
+        padding: 0.35rem 0.5rem;
+        width: 20rem;
+        max-width: 100%;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "@verityjs/browser": "/packages/browser/dist/index.js",
+          "@verityjs/signals": "/packages/signals/dist/index.js",
+          "@verityjs/assessment": "/packages/assessment/dist/index.js",
+          "@verityjs/transport": "/packages/transport/dist/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>VerityJS demo</h1>
+
+    <div class="notice">
+      This page uses VerityJS to read the browser environment signals listed below. Nothing is
+      collected until you press <strong>Collect</strong>, and nothing is sent anywhere unless you
+      press <strong>Send report</strong>. The report never leaves this page otherwise — you can read
+      every byte of it before deciding.
+    </div>
+
+    <p>
+      <button id="collect">Collect</button>
+      <span id="status" class="muted"></span>
+    </p>
+
+    <table id="results" class="hidden">
+      <thead>
+        <tr>
+          <th>Collector</th>
+          <th>Status</th>
+          <th>ms</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="assessment" class="hidden">
+      <h2>Assessment</h2>
+      <p id="assessment-summary"></p>
+      <ul id="findings"></ul>
+    </div>
+
+    <div id="send" class="hidden">
+      <h2>Send the report</h2>
+      <p class="muted">
+        Posts the report above to an endpoint you choose. Point it at your own server or a request
+        inspector to see the payload.
+      </p>
+      <p>
+        <input id="endpoint" value="/api/browser-reports" />
+        <button id="send-btn">Send report</button>
+        <span id="send-status" class="muted"></span>
+      </p>
+    </div>
+
+    <details id="raw" class="hidden">
+      <summary>Raw report JSON</summary>
+      <pre id="raw-json"></pre>
+    </details>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

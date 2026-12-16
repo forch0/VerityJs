@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@verityjs/signals": ["../signals/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests"]
+}
